@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID | ZXRO</title>
+    <style>
+        :root {
+            --red: #8b0000;
+            --blood: #ff0000;
+            --dark: #050505;
+            --gray: #888;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #180000 0%, #000 70%);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            opacity: .08;
+            z-index: -2;
+        }
+
+        .glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: red;
+            filter: blur(180px);
+            opacity: .08;
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: move 8s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-200px, 150px); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px;
+            background: rgba(10, 10, 10, .92);
+            border: 1px solid #300;
+            box-shadow: 0 0 40px rgba(255, 0, 0, .15);
+            backdrop-filter: blur(4px);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 4rem;
+            margin: 0;
+            color: var(--blood);
+            text-shadow: 0 0 20px red;
+            letter-spacing: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-top: 10px;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
+        }
+
+        .warning {
+            background: #120000;
+            border: 1px solid darkred;
+            padding: 15px;
+            margin-bottom: 25px;
+            color: #ffb3b3;
+            text-align: center;
+        }
+
+        input[type=text] {
+            width: 100%;
+            padding: 15px;
+            background: #050505;
+            border: 1px solid #500;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            outline: none;
+        }
+
+        .question-box {
+            background: #080808;
+            border-right: 5px solid #550000;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: .3s;
+        }
+
+        .question-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(255, 0, 0, .15);
+            border-color: red;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .options label {
+            display: block;
+            padding: 12px;
+            margin: 8px 0;
+            background: #111;
+            border: 1px solid #222;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .options label:hover {
+            background: #1a0000;
+            border-color: darkred;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to right, #400, #900);
+            color: #fff;
+            font-size: 1.3rem;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(to right, #700, #f00);
+            box-shadow: 0 0 25px red;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #444;
+            font-size: .9rem;
+        }
+
+        #success {
+            display: none;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        #success h2 {
+            font-size: 3rem;
+            color: #00ff66;
+        }
+
+        #clock {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: #111;
+            padding: 10px 15px;
+            border: 1px solid #300;
+            color: red;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glow"></div>
+<div id="clock"></div>
+
+<div class="container" id="examPage">
+    <h1>THE VOID</h1>
+    <div class="subtitle">نظام اختبار الكيانات الرسمي | ZXRO ENTITY EXAMINATION</div>
+
+    <div class="warning">
+        أي محاولة عبث أو تسريب للمعلومات تؤدي إلى رفض الكيان مباشرة.
+    </div>
+
+    <input type="text" id="playerId" placeholder="اكتب معرف الكيان / Discord / Roblox ID">
+
+    <div id="questions"></div>
+
+    <button class="submit-btn" onclick="submitExam()">توقيع ميثاق الدم وإرسال الاختبار</button>
+
+    <div class="footer">
+        ZXRO VOID SYSTEM © 2026
+    </div>
+</div>
+
+<div id="success" class="container">
+    <h2>تم حفظ الكيان داخل الأرشيف</h2>
+    <p>سيتم مراجعة بياناتك من القيادة العليا.</p>
+    <p style="color:#555">لا تحاول إعادة الإرسال مرة أخرى.</p>
+</div>
+
+<script>
+    // مصفوفات الأسئلة والخيارات الأساسية
+    const questionTemplates = [
+        "إذا انقطع التواصل أثناء المهمة رقم {n}، ما التصرف الصحيح؟",
+        "عند اكتشاف جاسوس داخل القطاع {n}، ماذا تفعل؟",
+        "إذا استلمت أمرًا سريًا بالمهمة {n}؟",
+        "كيف تثبت ولاءك الحقيقي في المرحلة {n}؟",
+        "ما الهدف من بروتوكول الظل رقم {n}؟",
+        "إذا انهار الفريق بالكامل في الاختبار {n}؟",
+        "وش أول شيء تسويه عند استدعاء النداء الأحمر {n}؟",
+        "إذا تم تهديد القاعدة الأساسية في المهمة {n}؟",
+        "كيف تتعامل مع عضو مشبوه داخل النظام {n}؟",
+        "ما معنى الثبات داخل الـ Void في المرحلة {n}؟"
+    ];
+
+    const answerSets = [
+        ["تنفيذ المهمة فورًا", "الانسحاب", "التجاهل"],
+        ["رفع تقرير فوري", "التفاوض معه", "الهروب"],
+        ["حماية النظام", "تعطيل المهمة", "إيقاف الفريق"],
+        ["الثبات تحت الضغط", "الاختفاء", "اللعب الفردي"],
+        ["الدفاع حتى النهاية", "ترك القاعدة", "الانتظار"]
+    ];
+
+    const container = document.getElementById('questions');
+
+    // إنشاء 250 سؤال بشكل تلقائي بناءً على النماذج
+    for(let i=1; i<=250; i++){
+        const q = questionTemplates[i % questionTemplates.length].replace('{n}', i);
+        const a = answerSets[i % answerSets.length];
+
+        const div = document.createElement('div');
+        div.className = 'question-box';
+
+        div.innerHTML = `
+            <div class="q-text">سؤال ${i}: ${q}</div>
+            <div class="options">
+                <label><input type="radio" name="q${i}"> ${a[0]}</label>
+                <label><input type="radio" name="q${i}"> ${a[1]}</label>
+                <label><input type="radio" name="q${i}"> ${a[2]}</label>
+            </div>
+        `;
+        container.appendChild(div);
+    }
+
+    function submitExam(){
+        const id = document.getElementById('playerId').value;
+        if(!id){
+            alert('اكتب معرف الكيان أولاً');
+            return;
+        }
+
+        // حفظ المعرف في المتصفح وإظهار رسالة النجاح
+        localStorage.setItem('void_entity_id', id);
+        document.getElementById('examPage').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        window.scrollTo(0,0);
+    }
+
+    function updateClock(){
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString('ar-SA');
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
